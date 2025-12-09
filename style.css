@@ -1,0 +1,320 @@
+:root {
+    --christmas-red: #D42426;
+    --christmas-green: #165B33;
+    --christmas-gold: #F8B229;
+    --night-blue: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-light: #f1f5f9;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+    /* 防止滚动条 */
+}
+
+/* Canvas 粒子层 */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    /* 让鼠标事件穿透到下层 */
+}
+
+/* 主容器 */
+.main-container {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* 标题区域 */
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.christmas-title {
+    font-size: 4rem;
+    margin: 0;
+    color: var(--christmas-red);
+    text-shadow: 0 0 10px var(--christmas-gold), 2px 2px 0 #fff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--christmas-gold);
+    margin-top: 5px;
+}
+
+/* 内容区域布局 */
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 圣诞树区域 */
+.tree-section {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+.tree-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.christmas-tree-svg {
+    height: 100%;
+    max-height: 500px;
+    filter: drop-shadow(0 0 20px rgba(22, 91, 51, 0.5));
+    transition: transform 0.3s;
+}
+
+.christmas-tree-svg:hover {
+    transform: scale(1.02);
+}
+
+/* 已放置的装饰品容器 */
+#placed-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* 允许点击穿透 */
+}
+
+.placed-item {
+    position: absolute;
+    font-size: 2rem;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    /* 允许重新拖拽 */
+    cursor: grab;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 控制面板区域 */
+.controls-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.panel h2 {
+    margin-top: 0;
+    color: var(--christmas-gold);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+/* 装饰品网格 */
+.decorations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.decoration-item {
+    font-size: 2.5rem;
+    cursor: grab;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, filter 0.2s;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.decoration-item:hover {
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 0 10px var(--christmas-gold));
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.decoration-item:active {
+    cursor: grabbing;
+}
+
+/* 按钮样式 */
+.control-buttons {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--christmas-red);
+    color: white;
+    box-shadow: 0 4px 15px rgba(212, 36, 38, 0.4);
+}
+
+.btn-primary:hover {
+    background: #b91c1e;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--christmas-green);
+    color: white;
+    box-shadow: 0 4px 15px rgba(22, 91, 51, 0.4);
+}
+
+.btn-secondary:hover {
+    background: #114627;
+    transform: translateY(-2px);
+}
+
+/* 动画定义 */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(2) drop-shadow(0 0 5px currentColor);
+    }
+}
+
+.light {
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+.light-1 {
+    animation-delay: 0s;
+}
+
+.light-2 {
+    animation-delay: 0.7s;
+}
+
+.light-3 {
+    animation-delay: 1.4s;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .christmas-title {
+        font-size: 2.5rem;
+    }
+
+    .tree-section {
+        flex: 1;
+        width: 100%;
+    }
+
+    .christmas-tree-svg {
+        max-height: 300px;
+    }
+
+    .controls-section {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .decorations-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    body {
+        overflow-y: auto;
+        /* 移动端允许滚动 */
+        height: auto;
+        min-height: 100vh;
+    }
+}

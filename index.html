@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动圣诞特效页面</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 内联关键样式以防加载闪烁，其余在style.css */
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 粒子特效画布 -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <header class="page-header">
+            <h1 class="christmas-title">Merry Christmas</h1>
+            <p class="subtitle">拖拽装饰品装扮你的圣诞树</p>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- 左侧：圣诞树区域 -->
+            <div class="tree-section">
+                <div class="tree-container" id="tree-drop-zone">
+                    <!-- SVG 圣诞树 -->
+                    <svg viewBox="0 0 400 600" class="christmas-tree-svg" id="christmas-tree">
+                        <!-- 树干 -->
+                        <rect x="180" y="500" width="40" height="80" fill="#4a3728" />
+                        <!-- 树叶层 -->
+                        <path d="M200 100 L50 350 L150 350 L80 500 L320 500 L250 350 L350 350 Z" fill="#165B33"
+                            stroke="#0f3d22" stroke-width="2" class="tree-foliage" />
+
+                        <!-- 装饰灯光 -->
+                        <g class="tree-lights">
+                            <circle cx="200" cy="150" r="5" fill="#ff0000" class="light light-1" />
+                            <circle cx="170" cy="250" r="5" fill="#ffd700" class="light light-2" />
+                            <circle cx="230" cy="250" r="5" fill="#00ff00" class="light light-3" />
+                            <circle cx="140" cy="350" r="5" fill="#0000ff" class="light light-1" />
+                            <circle cx="260" cy="350" r="5" fill="#ff0000" class="light light-2" />
+                            <circle cx="110" cy="450" r="5" fill="#ffd700" class="light light-3" />
+                            <circle cx="290" cy="450" r="5" fill="#00ff00" class="light light-1" />
+                            <circle cx="200" cy="300" r="5" fill="#ff00ff" class="light light-2" />
+                            <circle cx="200" cy="400" r="5" fill="#00ffff" class="light light-3" />
+                        </g>
+
+                        <!-- 树顶星占位 -->
+                        <g id="star-placeholder" transform="translate(200, 100)"></g>
+                    </svg>
+                    <!-- 已放置的装饰品将通过 JS 绝对定位到这里 -->
+                    <div id="placed-decorations"></div>
+                </div>
+            </div>
+
+            <!-- 右侧：控制与装饰面板 -->
+            <div class="controls-section">
+                <div class="panel glass-panel">
+                    <h2>装饰工具箱</h2>
+                    <div class="decorations-grid" id="decoration-source">
+                        <!-- 可拖拽物品 -->
+                        <div class="decoration-item" draggable="true" data-type="star">⭐</div>
+                        <div class="decoration-item" draggable="true" data-type="ball-red">🔴</div>
+                        <div class="decoration-item" draggable="true" data-type="ball-gold">🟡</div>
+                        <div class="decoration-item" draggable="true" data-type="ball-blue">🔵</div>
+                        <div class="decoration-item" draggable="true" data-type="cane">🍬</div>
+                        <div class="decoration-item" draggable="true" data-type="sock">🧦</div>
+                        <div class="decoration-item" draggable="true" data-type="gift">🎁</div>
+                        <div class="decoration-item" draggable="true" data-type="bell">🔔</div>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel mt-20">
+                    <h2>氛围控制</h2>
+                    <div class="control-buttons">
+                        <button id="music-btn" class="btn-primary">🎵 播放音乐</button>
+                        <button id="snow-btn" class="btn-secondary">❄️ 雪花开关</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 (使用在线示例音频) -->
+    <audio id="bg-music" loop>
+        <source src="https://actions.google.com/sounds/v1/ambiences/wind_chimes.ogg" type="audio/ogg">
+        您的浏览器不支持 audio 元素。
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
